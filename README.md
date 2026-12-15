@@ -7,22 +7,22 @@ I co-maintain [**Zero**](https://github.com/Twigpine/zero), [**Twigpine**](https
 <details>
 <summary><strong>246 PRs merged · 891 reviewed</strong></summary>
 
-[Pull requests I wrote](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3AVasanthdev2004+org%3ATwigpine) and [reviews of other people’s work](https://github.com/pulls?q=is%3Apr+is%3Apublic+reviewed-by%3AVasanthdev2004+org%3ATwigpine+-author%3AVasanthdev2004) across Twigpine’s public repositories through December 15, 2026.
-
 <p>
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/contributions-light-mobile.svg" />
   <source media="(max-width: 640px)" srcset="./assets/contributions-dark-mobile.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg" />
-  <img src="./assets/contributions-dark.svg" width="100%" alt="My 246 merged pull requests by repository through December 15, 2026. Zero 180, OpenClaude 38, Openlaunch 20, Node 5, Node Explorer 2 and OpenClaude Skills 1." />
+  <img src="./assets/contributions-dark.svg" width="100%" alt="My 246 merged Twigpine pull requests by month through 15 Dec 2026. Each lit window is one merge. Apr 34, May 6, Jun 94, Jul 34, Aug 16, Sep 16, Oct 37, Nov 8, Dec 1." />
 </picture>
 </p>
+
+[My PRs](https://github.com/pulls?q=is%3Apr+is%3Amerged+is%3Apublic+author%3AVasanthdev2004+org%3ATwigpine) and [reviews](https://github.com/pulls?q=is%3Apr+is%3Apublic+reviewed-by%3AVasanthdev2004+org%3ATwigpine+-author%3AVasanthdev2004) across six public Twigpine repos through December 15, 2026.
 
 - **Zero** skips active sessions during [cleanup](https://github.com/Twigpine/zero/pull/1089) and preserves [Windows file attributes](https://github.com/Twigpine/zero/pull/1248) when editing files.
 - **OpenClaude** used to compress the same conversation over and over. I [fixed the loop](https://github.com/Twigpine/openclaude/pull/636).
 - For **Openlaunch**, I rebuilt the [launch interface](https://github.com/Twigpine/openlaunch/pull/76) and worked on [live trading charts](https://github.com/Twigpine/openlaunch/pull/8).
 
-[Source data and chart notes](./data/README.md)
+[Counts by repository and month](./data/README.md)
 
 </details>
 
