@@ -16,11 +16,11 @@ const repoLabels = {
 
 test('verified snapshot reconciles totals, repository counts, and the last 30 days', () => {
   const summary = summarize(snapshot);
-  assert.equal(summary.total, 242);
-  assert.equal(summary.recent, 14);
+  assert.equal(summary.total, 246);
+  assert.equal(summary.recent, 6);
   assert.equal(summary.repositories.length, 6);
   assert.deepEqual(Object.fromEntries(summary.repositories.map(repo => [repo.name, repo.count])), {
-    'Twigpine/zero': 176,
+    'Twigpine/zero': 180,
     'Twigpine/openclaude': 38,
     'Twigpine/node': 5,
     'Twigpine/openlaunch': 20,
@@ -33,7 +33,7 @@ test('verified snapshot reconciles totals, repository counts, and the last 30 da
 test('cumulative timeline reaches each independently measured monthly boundary and final total', () => {
   const summary = summarize(snapshot);
   const cumulativeAt = time => summary.points.find(point => point.time === Date.parse(time))?.value;
-  assert.deepEqual(summary.months.map(month => month.label), ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']);
+  assert.deepEqual(summary.months.map(month => month.label), ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
   for (const [time, expected] of [
     ['2026-04-01T00:00:00Z', 0],
     ['2026-05-01T00:00:00Z', 34],
@@ -43,8 +43,9 @@ test('cumulative timeline reaches each independently measured monthly boundary a
     ['2026-09-01T00:00:00Z', 184],
     ['2026-10-01T00:00:00Z', 200],
     ['2026-11-01T00:00:00Z', 237],
+    ['2026-12-01T00:00:00Z', 245],
   ]) assert.equal(cumulativeAt(time), expected, time);
-  assert.deepEqual(summary.points.at(-1), { time: Date.parse(snapshot.generatedAt), value: 242 });
+  assert.deepEqual(summary.points.at(-1), { time: Date.parse(snapshot.generatedAt), value: 246 });
   for (let index = 1; index < summary.points.length; index++) {
     assert.ok(summary.points[index].time >= summary.points[index - 1].time, 'time cannot go backwards');
     assert.ok(summary.points[index].value >= summary.points[index - 1].value, 'cumulative merges cannot decrease');
@@ -131,16 +132,16 @@ for (const theme of ['dark', 'light']) {
       const svg = renderSvg(summarize(snapshot), theme, mobile);
       assert.match(svg, mobile ? /viewBox="0 0 480 858"/ : /viewBox="0 0 960 540"/);
       assert.match(svg, /role="img" aria-labelledby="title description"/);
-      assert.match(svg, /242 merged pull requests across 6 public repositories as of 17 Nov 2026/);
+      assert.match(svg, /246 merged pull requests across 6 public repositories as of 15 Dec 2026/);
       assert.match(svg, /dated snapshot, not a live feed/);
       const texts = [...svg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].map(match => match[1]);
-      for (const [value, label] of [['242', 'merged PRs'], ['6', 'public repos'], ['14', 'last 30 days']]) {
+      for (const [value, label] of [['246', 'merged PRs'], ['6', 'public repos'], ['6', 'last 30 days']]) {
         assert.equal(texts[texts.indexOf(label) - 1], value, label);
       }
       for (const repo of snapshot.repositories) {
         assert.equal(texts[texts.indexOf(repoLabels[repo.name]) + 1], String(repo.count), repo.name);
       }
-      assert.equal(texts.filter(value => value === '242').length, 2, 'total and chart endpoint both show 242');
+      assert.equal(texts.filter(value => value === '246').length, 2, 'total and chart endpoint both show 246');
       assert.match(svg, /\.sweep,\.ripple\{display:none\}/);
       assert.match(svg, /@media \(prefers-reduced-motion:no-preference\)\{\s*\.sweep\{display:block;/);
       const sweepPath = svg.match(/<path class="sweep" d="([^"]+)"/);

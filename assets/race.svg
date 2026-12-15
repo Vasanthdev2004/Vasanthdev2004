@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <title>Race car</title>
+  <path fill="#111f46" d="M6 4h5v1H6ZM5 5h1v1H5ZM8 5h1v1H8ZM11 5h1v1H11ZM14 5h2v1H14ZM4 6h1v1H4ZM8 6h1v1H8ZM12 6h1v1H12ZM15 6h1v1H15ZM2 7h3v1H2ZM8 7h1v1H8ZM11 7h3v1H11ZM15 7h1v1H15ZM1 8h1v1H1ZM15 8h1v1H15ZM1 9h1v1H1ZM4 9h2v1H4ZM11 9h2v1H11ZM15 9h1v1H15ZM1 10h1v1H1ZM3 10h1v1H3ZM6 10h1v1H6ZM10 10h1v1H10ZM13 10h1v1H13ZM15 10h1v1H15ZM1 11h3v1H1ZM6 11h4v1H6ZM12 11h3v1H12ZM3 12h4v1H3ZM9 12h4v1H9Z"/>
+  <path fill="#d1f6ff" d="M6 5h1v1H6ZM5 6h1v1H5ZM4 10h2v1H4ZM11 10h2v1H11Z"/>
+  <path fill="#5ac8ff" d="M7 5h1v1H7ZM9 5h1v1H9ZM6 6h1v1H6ZM9 6h1v1H9Z"/>
+  <path fill="#3385f8" d="M10 5h1v1H10ZM7 6h1v1H7ZM10 6h2v1H10Z"/>
+  <path fill="#1a3274" d="M13 6h2v1H13ZM3 9h1v1H3ZM6 9h1v1H6ZM10 9h1v1H10ZM13 9h1v1H13ZM7 10h1v1H7Z"/>
+  <path fill="#2a5ec4" d="M5 7h3v1H5ZM9 7h2v1H9Z"/>
+  <path fill="#b42c47" d="M14 7h1v1H14ZM8 10h2v1H8ZM14 10h1v1H14Z"/>
+  <path fill="#ec563b" d="M2 8h3v1H2ZM10 8h5v1H10ZM7 9h3v1H7ZM14 9h1v1H14ZM2 10h1v1H2Z"/>
+  <path fill="#ffe5ac" d="M5 8h4v1H5ZM2 9h1v1H2Z"/>
+  <path fill="#ffb247" d="M9 8h1v1H9Z"/>
+  <path fill="#817da4" d="M4 11h2v1H4ZM10 11h2v1H10Z"/>
+</svg>

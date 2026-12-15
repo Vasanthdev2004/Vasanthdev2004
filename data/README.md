@@ -1,23 +1,27 @@
 # Contribution chart data
 
-These charts show **public, authored, merged pull requests in Twigpine**, not all GitHub contributions. Commits, reviews, issues, private repositories, and unmerged PRs are not counted.
+The chart counts merged pull requests that Vasanth wrote across Twigpine’s public repositories. The separate review count covers distinct public pull requests by other authors that Vasanth reviewed. Both figures use the snapshot in [twigpine-contributions.json](./twigpine-contributions.json).
 
-The organization was previously named Gitlawb. Its repositories kept their names, and GitHub redirects the old pull request URLs to the Twigpine ones recorded here.
+Each merge record includes a public pull request URL and the time GitHub recorded for the merge. The organization used to be called Gitlawb. GitHub redirects its old pull request URLs to the Twigpine ones recorded here.
 
-The snapshot timestamp is in `twigpine-contributions.json`. Every record includes its public PR URL and actual merge timestamp. The cumulative line uses UTC days; the last point ends at the snapshot time. Repository bars use a shared linear scale starting at zero. The last-30-days count is relative to the snapshot, not the viewer's clock.
+The line adds up merges by UTC day and ends at the snapshot time. The 30-day window ends at the same time. The bars share a linear scale starting at zero.
 
-The moving line highlight is decorative. It does not indicate new merges or a live connection. Motion is disabled for `prefers-reduced-motion: reduce`; the underlying chart always remains fully visible.
+The [coastal train](../assets/coastal-train.svg) uses a single SVG with light and dark palettes. The lettering uses outlines from [Space Grotesk](https://github.com/floriankarsten/space-grotesk), the same typeface as the portfolio. Both the train and the chart respect reduced motion. The moving highlight on the chart is decorative. All images live in this repository.
 
 ## Verify or regenerate
 
-Node.js 22 or newer; no package dependencies or secrets required:
+Use Node.js 22 or newer. The scripts run without installing packages or setting up credentials.
 
 ```sh
-node --test scripts/render-contributions.test.mjs
+node --test
 node scripts/render-contributions.mjs --check
-node scripts/render-contributions.mjs
 ```
 
-To refresh the snapshot, query GitHub for `org:Twigpine author:Vasanthdev2004 is:pr is:merged is:public`. Fetch every page and reject incomplete search results. Verify that every included repository is public. Use `pull_request.merged_at` from search results (or `mergedAt` from GraphQL), not `closed_at`. Update the snapshot, the test expectations, and the README's textual counts/date together, then regenerate and verify the four chart variants. The README's reviewed-PR figure is a separate count, from `org:Twigpine reviewed-by:Vasanthdev2004 is:pr is:public -author:Vasanthdev2004`; refresh it at the same time. The renderer accepts only the six explicitly allowlisted public repositories; review any additions before extending that list.
+## Refresh the snapshot
 
-The snapshot does not auto-refresh. Charts are served from this repository, with no external statistics service, tracking pixel, or browser-side requests beyond loading the image.
+1. Search GitHub for `org:Twigpine author:Vasanthdev2004 is:pr is:merged is:public`. Fetch every page, reject incomplete results and verify that every repository is public.
+2. Record each merge using `pull_request.merged_at` from search or `mergedAt` from GraphQL. The close time can differ from the merge time. Review any new repositories before adding them to the six public repositories the renderer accepts.
+3. Record the total from `org:Twigpine reviewed-by:Vasanthdev2004 is:pr is:public -author:Vasanthdev2004` in `reviews.count`. Update the UTC snapshot timestamp and per-repository counts.
+4. Update the profile summary, date, image description and chart tests. Run `node scripts/render-contributions.mjs` to rebuild the four chart images, then run both verification commands above.
+
+The figures stay fixed until the next manual refresh.

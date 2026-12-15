@@ -15,13 +15,11 @@ const labels = {
 const themes = {
   dark: {
     bg: '#0d1117', border: '#30363d', ink: '#e6edf3', muted: '#9da7b3',
-    grid: '#242d38', track: '#1c2530', accent: '#79e2b4', shine: '#d4ffec',
-    colors: ['#79e2b4', '#b5a5ff', '#80c7f4', '#ffbd82', '#efa6cc', '#8ed6d1'],
+    grid: '#242d38', track: '#1c2530', accent: '#60afff', shine: '#e0f2ff',
   },
   light: {
     bg: '#ffffff', border: '#d0d7de', ink: '#1f2328', muted: '#59636e',
-    grid: '#e6ebef', track: '#edf1f5', accent: '#18794e', shine: '#0a4d30',
-    colors: ['#18794e', '#7651c2', '#216fba', '#a95415', '#ae387a', '#127b78'],
+    grid: '#e6ebef', track: '#edf1f5', accent: '#045bb8', shine: '#042d75',
   },
 };
 const esc = value => String(value).replace(/[&<>"']/g, c => ({
@@ -116,31 +114,31 @@ export function renderSvg(summary, themeName, mobile = false) {
     @keyframes pulse{0%{transform:scale(.65);opacity:.55}75%,100%{transform:scale(2);opacity:0}}
   </style>`);
   add(`<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="18" fill="${c.bg}" stroke="${c.border}"/>`);
-  add(text(pad, 36, 'TWIGPINE / OPEN-SOURCE ACTIVITY', mobile ? 12 : 13, c.muted, 'class="label"'));
-  add(text(pad, 76, 'Built in the open.', mobile ? 30 : 32, c.ink, 'font-weight="650" letter-spacing="-.9"'));
+  add(text(pad, 36, 'TWIGPINE', mobile ? 15 : 13, c.muted, 'class="label"'));
+  add(text(pad, 76, 'My merged pull requests', mobile ? 30 : 32, c.ink, 'font-weight="650" letter-spacing="-.9"'));
   if (!mobile) add(text(width - pad, 36, summary.snapshot, 13, c.muted, 'text-anchor="end"'));
 
   const statXs = mobile ? [pad, 195, 355] : [pad, 355, 668];
   const stats = [[summary.total, 'merged PRs'], [summary.repositories.length, 'public repos'], [summary.recent, 'last 30 days']];
   stats.forEach(([value, label], i) => {
     add(text(statXs[i], 142, value, mobile ? 40 : 46, i === 0 ? c.accent : c.ink, 'class="number"'));
-    add(text(statXs[i], 170, label, mobile ? 14 : 15, c.muted));
+    add(text(statXs[i], 170, label, mobile ? 17 : 15, c.muted));
   });
   add(`<path d="M ${pad} 198 H ${width - pad}" stroke="${c.border}"/>`);
 
   const plot = mobile ? { x: 55, y: 276, w: 390, h: 143 } : { x: 61, y: 286, w: 505, h: 153 };
-  add(text(pad, 234, 'Merged, over time', 18, c.ink, 'font-weight="600"'));
-  add(text(pad, 258, 'Cumulative public pull requests', 14, c.muted));
+  add(text(pad, 234, 'Total over time', mobile ? 22 : 18, c.ink, 'font-weight="600"'));
+  add(text(pad, 258, 'Cumulative pull requests', mobile ? 16 : 14, c.muted));
   const ceiling = Math.ceil(summary.total / 50) * 50;
   const px = time => plot.x + (time - summary.start) / (summary.end - summary.start || 1) * plot.w;
   const py = value => plot.y + plot.h * (1 - value / ceiling);
   for (let value = 0; value <= ceiling; value += 50) {
     const y = n(py(value));
     add(`<path d="M ${plot.x} ${y} H ${plot.x + plot.w}" stroke="${c.grid}" ${value ? 'stroke-dasharray="3 5"' : ''}/>`);
-    add(text(plot.x - 12, y + 4, value, 12, c.muted, 'text-anchor="end"'));
+    add(text(plot.x - 12, y + 4, value, mobile ? 15 : 13, c.muted, 'text-anchor="end"'));
   }
   for (const month of summary.months) {
-    add(text(px(month.time), plot.y + plot.h + 24, month.label, 13, c.muted, month.time === summary.start ? '' : 'text-anchor="middle"'));
+    add(text(px(month.time), plot.y + plot.h + 24, month.label, mobile ? 16 : 14, c.muted, month.time === summary.start ? '' : 'text-anchor="middle"'));
   }
   const path = summary.points.map((point, index) => `${index ? 'L' : 'M'} ${n(px(point.time))} ${n(py(point.value))}`).join(' ');
   const bottom = plot.y + plot.h;
@@ -150,24 +148,24 @@ export function renderSvg(summary, themeName, mobile = false) {
   const endX = n(px(summary.end)), endY = n(py(summary.total));
   add(`<circle class="ripple" cx="${endX}" cy="${endY}" r="6" fill="none" stroke="${c.accent}"/>`);
   add(`<circle cx="${endX}" cy="${endY}" r="4" fill="${c.accent}" stroke="${c.bg}" stroke-width="2"/>`);
-  add(text(endX - 2, endY - 14, summary.total, 15, c.accent, 'text-anchor="end" font-weight="650"'));
+  add(text(endX - 2, endY - 14, summary.total, mobile ? 17 : 15, c.accent, 'text-anchor="end" font-weight="650"'));
 
   const bars = mobile ? { x: pad, y: 504, w: width - 2 * pad, step: 46 } : { x: 639, y: 278, w: 289, step: 32 };
   if (!mobile) add(`<path d="M 606 224 V 471" stroke="${c.border}"/>`);
-  add(text(bars.x, mobile ? 477 : 234, 'Across the ecosystem', 18, c.ink, 'font-weight="600"'));
-  if (!mobile) add(text(bars.x, 258, 'Merged PRs by repository', 14, c.muted));
+  add(text(bars.x, mobile ? 477 : 234, 'By repository', mobile ? 22 : 18, c.ink, 'font-weight="600"'));
+  if (!mobile) add(text(bars.x, 258, 'Most merges first', 14, c.muted));
   const max = summary.repositories[0].count;
   summary.repositories.forEach((repo, i) => {
     const y = bars.y + i * bars.step;
-    add(text(bars.x, y + 10, labels[repo.name], mobile ? 15 : 14, c.ink));
-    add(text(bars.x + bars.w, y + 10, repo.count, mobile ? 15 : 14, c.muted, 'text-anchor="end" font-weight="600"'));
+    add(text(bars.x, y + 10, labels[repo.name], mobile ? 18 : 15, c.ink));
+    add(text(bars.x + bars.w, y + 10, repo.count, mobile ? 18 : 15, c.muted, 'text-anchor="end" font-weight="600"'));
     add(`<rect x="${bars.x}" y="${y + 18}" width="${bars.w}" height="5" rx="2.5" fill="${c.track}"/>`);
-    add(`<rect x="${bars.x}" y="${y + 18}" width="${n(bars.w * repo.count / max)}" height="5" rx="1" fill="${c.colors[i]}"/>`);
+    add(`<rect x="${bars.x}" y="${y + 18}" width="${n(bars.w * repo.count / max)}" height="5" rx="1" fill="${c.accent}"/>`);
   });
   const foot = mobile ? 810 : 504;
   add(`<path d="M ${pad} ${foot - 18} H ${width - pad}" stroke="${c.border}"/>`);
-  add(text(pad, foot + 7, mobile ? `Public merge history · ${summary.snapshot}` : 'Public merge history · authored PRs · verified from GitHub', mobile ? 13 : 12, c.muted));
-  if (!mobile) add(text(width - pad, foot + 7, 'NO PRIVATE ACTIVITY INCLUDED', 10, c.muted, 'text-anchor="end" class="label"'));
+  add(text(pad, foot + 7, mobile ? `Public merge history · ${summary.snapshot}` : 'Only public pull requests I wrote are included.', mobile ? 16 : 13, c.muted));
+  if (!mobile) add(text(width - pad, foot + 7, 'GITHUB / TWIGPINE', 10, c.muted, 'text-anchor="end" class="label"'));
   add('</svg>');
   return parts.join('\n') + '\n';
 }
